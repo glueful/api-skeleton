@@ -26,6 +26,6 @@
         <env name="LOG_TO_FILE" value="false"/>
         <env name="LOG_TO_DB" value="false"/>
         <env name="JWT_KEY" value="testing-secret-key-not-for-production-use-only"/>
-        <env name="APP_KEY" value="base64:dGVzdGluZy1hcHAta2V5LTMyLWJ5dGVzLWxvbmchIQ=="/>
+        <env name="APP_KEY" value="base64:3Po0P5gdTMbwrKs3rAwFRt2tFwXo3LPBzdSFEhURJ/Q="/>
     </php>
 </phpunit>

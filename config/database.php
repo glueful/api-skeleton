@@ -65,7 +65,7 @@ return [
             if (
                 $path === ':memory:' || str_starts_with($path, 'file:') ||
                 str_starts_with($path, '/') || str_starts_with($path, DIRECTORY_SEPARATOR) ||
-                (PHP_OS_FAMILY === 'Windows' && preg_match('/^[a-zA-Z]:/', $path))
+                (PHP_OS_FAMILY === 'Windows' && preg_match('/^[a-zA-Z]:/', $path) === 1)
             ) {
                 return $path;
             }
@@ -127,6 +127,15 @@ return [
         'enabled' => env('DB_LOGGING', env('APP_ENV') !== 'production'),
         'slow_threshold' => env('DB_SLOW_MS', 100),
         'log_path' => dirname(__DIR__) . '/storage/logs/query.log',
+    ],
+
+    // ORM features
+    'orm' => [
+        'lazy_loading_mode' => env('DB_LAZY_LOADING_MODE', 'auto'),
+        // 'off'    — skips hydration tagging and violation checks; minimal overhead
+        // 'warn'   — log warning via error_log() with [GLUEFUL-N+1] prefix
+        // 'strict' — throw LazyLoadingViolationException
+        // 'auto'   — 'warn' in development, 'off' otherwise
     ],
 
     // Migration settings
